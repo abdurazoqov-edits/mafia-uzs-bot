@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: mafia-uzs-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: BOT_TOKEN
+        sync: false
+      - key: BOT_USERNAME
+        value: Mafia_uzsBot
+      - key: OWNER_IDS
+        value: "8426582765"
+      - key: FIREBASE_DB_URL
+        value: https://mafia-14bbe-default-rtdb.asia-southeast1.firebasedatabase.app
+      - key: NEWS_CHANNEL
+        value: ""
